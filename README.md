@@ -4,17 +4,13 @@
 
 Finds out **where** the connection failed when you are dropped from an online race: the modem, the provider, the internet, or nowhere at all. PowerShell scripts, with nothing to install.
 
-## The problem
+## How it started
 
-I kept being dropped from races halfway through, while everyone else went on. It could be the modem, the provider, the internet, Steam or the game, and each one asks for a different fix.
+On 14 December I was in a lobby with 20 drivers, all with a normal ping. At 21:16 the game removed me from the session.
 
-## The solution
+The logs showed that my Steam had lost its login server in that very second, and that Discord, which has nothing to do with Steam, went down with it. The internet itself was working. Finding that out meant going through log files, and it was not the first time.
 
-Watch every stretch of the path at the same time, and see which one failed at the moment of the drop.
-
-## How I built it
-
-A PowerShell script pings the modem, the provider and two internet addresses once per second. When Steam or Discord writes a disconnection in its own log, the summary takes the pings of the previous minute and says where the path broke.
+So this script stands watch. Once per second it asks the modem, the provider and two addresses on the internet whether they are still answering. When Steam or Discord writes down a disconnection, the summary goes back one minute and says who had stopped.
 
 This is what it shows for one drop: Steam fell at 20:37 and Discord fell with it. In the seconds before, the modem and the provider (provedor) still answered, but Cloudflare and Google did not (PERDIDO, lost). The last line names the suspect: the provider's network, further on. It comes from the simulated log in [`amostras`](amostras).
 

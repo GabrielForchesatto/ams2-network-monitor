@@ -4,17 +4,13 @@
 
 Descobre **onde** a conexão falhou quando você cai de uma corrida online: no modem, no provedor, na internet ou em lugar nenhum. São scripts de PowerShell, sem nada para instalar.
 
-## O problema
+## Como começou
 
-Eu caía no meio da corrida enquanto os outros continuavam. Podia ser o modem, o provedor, a internet, o Steam ou o jogo, e cada um pede um conserto diferente.
+Em 14 de dezembro eu estava num lobby com 20 pilotos, todos com ping normal. Às 21h16 o jogo me tirou da sessão.
 
-## A solução
+Os registros mostraram que a minha Steam tinha perdido o servidor de login naquele mesmo segundo, e que o Discord, que não tem nada a ver com a Steam, caiu junto. A internet em si estava funcionando. Descobrir isso exigiu vasculhar arquivos de registro, e não era a primeira vez.
 
-Vigiar cada trecho do caminho ao mesmo tempo e ver qual falhou no momento da queda.
-
-## Como construí
-
-Um script de PowerShell faz ping no modem, no provedor e em dois endereços da internet, uma vez por segundo. Quando o Steam ou o Discord anota uma desconexão no próprio registro, o resumo pega os pings do minuto anterior e diz onde o caminho quebrou.
+Então este script fica de vigia. Uma vez por segundo, ele pergunta ao modem, ao provedor e a dois endereços da internet se ainda estão respondendo. Quando a Steam ou o Discord anota uma desconexão, o resumo volta um minuto e diz quem tinha parado.
 
 É isto que ele mostra para uma queda: o Steam caiu às 20:37 e o Discord caiu junto. Nos segundos antes, o modem e o provedor ainda respondiam, mas a Cloudflare e o Google não. A última linha dá o suspeito: a rede do provedor, mais adiante. Veio do registro simulado de [`amostras`](amostras).
 
