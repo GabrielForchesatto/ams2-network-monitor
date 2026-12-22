@@ -4,6 +4,20 @@
 
 Finds out **where** the connection failed when an online lobby closes: the modem, the provider, the internet, or nowhere at all. PowerShell scripts, with nothing to install.
 
+## The problem
+
+My lobbies closed in the middle of the race, for everyone. It could be the modem, the provider, the internet, Steam or the game, and each one asks for a different fix.
+
+## The solution
+
+Watch every stretch of the path at the same time, and see which one failed at the moment of the drop.
+
+## How I built it
+
+A PowerShell script pings the modem, the provider and two internet addresses once per second. When Steam or Discord writes a disconnection in its own log, the summary takes the pings of the previous minute and says where the path broke.
+
+This is what it shows for one drop: Steam fell at 20:37 and Discord fell with it. In the seconds before, the modem and the provider (provedor) still answered, but Cloudflare and Google did not (PERDIDO, lost). The last line names the suspect: the provider's network, further on. It comes from the simulated log in [`amostras`](amostras).
+
 ```text
 == 19/12 20:37:31  Steam: queda 'I/O Operation Failed'
    Discord caiu junto (+2 s)
@@ -12,9 +26,7 @@ Finds out **where** the connection failed when an online lobby closes: the modem
    -> modem e provedor responderam, so a internet falhou: rede do provedor mais adiante
 ```
 
-*From the simulated log in [`amostras`](amostras). Texts are in Brazilian Portuguese.*
-
-## What I built and why
+## What it does
 
 | What | Why |
 |---|---|

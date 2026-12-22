@@ -4,6 +4,20 @@
 
 Descobre **onde** a conexão falhou quando um lobby online cai: no modem, no provedor, na internet ou em lugar nenhum. São scripts de PowerShell, sem nada para instalar.
 
+## O problema
+
+Os meus lobbies caíam no meio da corrida, para todo mundo. Podia ser o modem, o provedor, a internet, o Steam ou o jogo, e cada um pede um conserto diferente.
+
+## A solução
+
+Vigiar cada trecho do caminho ao mesmo tempo e ver qual falhou no momento da queda.
+
+## Como construí
+
+Um script de PowerShell faz ping no modem, no provedor e em dois endereços da internet, uma vez por segundo. Quando o Steam ou o Discord anota uma desconexão no próprio registro, o resumo pega os pings do minuto anterior e diz onde o caminho quebrou.
+
+É isto que ele mostra para uma queda: o Steam caiu às 20:37 e o Discord caiu junto. Nos segundos antes, o modem e o provedor ainda respondiam, mas a Cloudflare e o Google não. A última linha dá o suspeito: a rede do provedor, mais adiante. Veio do registro simulado de [`amostras`](amostras).
+
 ```text
 == 19/12 20:37:31  Steam: queda 'I/O Operation Failed'
    Discord caiu junto (+2 s)
@@ -12,9 +26,7 @@ Descobre **onde** a conexão falhou quando um lobby online cai: no modem, no pro
    -> modem e provedor responderam, so a internet falhou: rede do provedor mais adiante
 ```
 
-*Do registro simulado em [`amostras`](amostras).*
-
-## O que fiz e por quê
+## O que ele faz
 
 | O quê | Por quê |
 |---|---|
