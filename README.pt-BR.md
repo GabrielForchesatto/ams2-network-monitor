@@ -4,13 +4,9 @@
 
 Descobre **onde** a conexão falhou quando você cai de uma corrida online: no modem, no provedor, na internet ou em lugar nenhum. São scripts de PowerShell, sem nada para instalar.
 
-## Como começou
+## O que resolve
 
-Em 14 de dezembro eu estava num lobby com 20 pilotos, todos com ping normal. Às 21h16 o jogo me tirou da sessão.
-
-Os registros mostraram que a minha Steam tinha perdido o servidor de login naquele mesmo segundo, e que o Discord, que não tem nada a ver com a Steam, caiu junto. A internet em si estava funcionando. Descobrir isso exigiu vasculhar arquivos de registro, e não era a primeira vez.
-
-Então este script fica de vigia. Uma vez por segundo, ele pergunta ao modem, ao provedor e a dois endereços da internet se ainda estão respondendo. Quando a Steam ou o Discord anota uma desconexão, o resumo volta um minuto e diz quem tinha parado.
+Quando a Steam perde o servidor de login por alguns segundos, o Automobilista 2 tira o piloto da sessão online, mesmo com a internet funcionando. O monitor acompanha cada trecho da conexão e mostra qual deles falhou no momento da queda.
 
 É isto que ele mostra para uma queda: o Steam caiu às 20:37 e o Discord caiu junto. Nos segundos antes, o modem e o provedor ainda respondiam, mas a Cloudflare e o Google não. A última linha dá o suspeito: a rede do provedor, mais adiante. Veio do registro simulado de [`amostras`](amostras).
 
@@ -22,17 +18,15 @@ Então este script fica de vigia. Uma vez por segundo, ele pergunta ao modem, ao
    -> modem e provedor responderam, so a internet falhou: rede do provedor mais adiante
 ```
 
-## O que ele faz
+## Recursos
 
-| O quê | Por quê |
+| Recurso | Descrição |
 |---|---|
-| **Um ping por segundo** para o modem, o provedor e dois endereços da internet | Eu caía no meio da corrida e precisava saber qual parte da conexão tinha falhado |
-| **Lê os registros do Steam e do Discord** e junta cada queda com os pings do minuto anterior | Se os dois caem juntos sem nenhum ping perdido, as conexões foram cortadas com a linha de pé. É um problema diferente de ficar sem internet |
-| **Uma frase simples com o suspeito** | Quem hospeda pode ligar para o provedor com data, hora e motivo |
+| **Um ping por segundo** | Modem, provedor e dois endereços da internet |
+| **Registros da Steam e do Discord** | Cada queda é comparada com os pings do minuto anterior |
+| **Trecho provável da falha** | Uma frase para cada queda. Se nenhum ping se perdeu, ela indica conexões cortadas com a internet funcionando |
 
-O que aprendi: quando o Steam perde o servidor de login por alguns segundos, o Automobilista 2 tira esse piloto da sessão online, mesmo com a internet funcionando. Uma falha de poucos segundos custa a corrida inteira.
-
-## O que a Reiza poderia levar para o jogo base
+## Sugestões para o jogo base
 
 1. **Tolerância a quedas curtas do Steam**: manter o piloto na sessão por 30 a 60 segundos enquanto o Steam entra de novo, já que os dados da corrida não dependem desse login.
 2. **Voltar para a mesma sessão** com posição, voltas e combustível depois de uma queda curta.
