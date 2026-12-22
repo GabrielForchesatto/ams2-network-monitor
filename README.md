@@ -2,11 +2,11 @@
 
 [Português](README.pt-BR.md) · Part of [AMS2 ideas for Reiza](https://github.com/GabrielForchesatto/ams2-ideas-for-reiza)
 
-Finds out **where** the connection failed when an online lobby closes: the modem, the provider, the internet, or nowhere at all. PowerShell scripts, with nothing to install.
+Finds out **where** the connection failed when you are dropped from an online race: the modem, the provider, the internet, or nowhere at all. PowerShell scripts, with nothing to install.
 
 ## The problem
 
-My lobbies closed in the middle of the race, for everyone. It could be the modem, the provider, the internet, Steam or the game, and each one asks for a different fix.
+I kept being dropped from races halfway through, while everyone else went on. It could be the modem, the provider, the internet, Steam or the game, and each one asks for a different fix.
 
 ## The solution
 
@@ -30,15 +30,15 @@ This is what it shows for one drop: Steam fell at 20:37 and Discord fell with it
 
 | What | Why |
 |---|---|
-| **A ping per second** to the modem, the provider and two internet addresses | My lobbies closed in the middle of races and I needed to know which part of the connection had failed |
+| **A ping per second** to the modem, the provider and two internet addresses | I was dropped in the middle of races and needed to know which part of the connection had failed |
 | **Reads the Steam and Discord logs** and matches each drop with the pings of the previous minute | If both drop together with no ping lost, the connections were cut while the line was up. That is a different problem from an internet outage |
 | **A plain sentence with the suspect** | The host can call the provider with a date, a time and a reason |
 
-What I learned: when Steam loses its login server for a few seconds, Automobilista 2 closes the online session, even with the internet still working. One short failure ends the race for everyone.
+What I learned: when Steam loses its login server for a few seconds, Automobilista 2 removes that player from the online session, even with the internet still working. A failure of a few seconds costs the whole race.
 
 ## What Reiza could bring to the base game
 
-1. **Tolerance to short Steam drops**: keep the session for 30 to 60 seconds while Steam logs back in, since the race data does not depend on that login.
+1. **Tolerance to short Steam drops**: keep the driver in the session for 30 to 60 seconds while Steam logs back in, since the race data does not depend on that login.
 2. **Return to the same session** with position, laps and fuel after a short drop.
 3. A message saying what failed (Steam, the host or the driver's connection) in place of a generic return to the menu.
 
